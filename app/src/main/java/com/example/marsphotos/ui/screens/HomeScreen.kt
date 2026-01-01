@@ -13,6 +13,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+@file:OptIn(InternalSerializationApi::class)
+
 package com.example.marsphotos.ui.screens
 
 import androidx.compose.foundation.Image
@@ -47,6 +49,7 @@ import coil.request.ImageRequest
 import com.example.marsphotos.R
 import com.example.marsphotos.model.MarsPhoto
 import com.example.marsphotos.ui.theme.MarsPhotosTheme
+import kotlinx.serialization.InternalSerializationApi
 
 @Composable
 fun HomeScreen(
@@ -127,6 +130,7 @@ fun ErrorScreenPreview() {
     }
 }
 
+@OptIn(InternalSerializationApi::class)
 @Preview(showBackground = true)
 @Composable
 fun PhotosGridScreenPreview() {
@@ -136,6 +140,7 @@ fun PhotosGridScreenPreview() {
     }
 }
 
+@OptIn(InternalSerializationApi::class)
 @Composable
 fun MarsPhotoCard(photo: MarsPhoto, modifier: Modifier = Modifier) {
     Card(
@@ -156,6 +161,7 @@ fun MarsPhotoCard(photo: MarsPhoto, modifier: Modifier = Modifier) {
     }
 }
 
+@InternalSerializationApi
 @Composable
 fun PhotosGridScreen(
     photos: List<MarsPhoto>,

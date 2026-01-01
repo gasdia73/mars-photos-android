@@ -17,6 +17,7 @@
 package com.example.marsphotos.network
 
 import com.example.marsphotos.model.MarsPhoto
+import kotlinx.serialization.InternalSerializationApi
 import retrofit2.http.GET
 
 /**
@@ -28,6 +29,7 @@ interface MarsApiService {
      * The @GET annotation indicates that the "photos" endpoint will be requested with the GET
      * HTTP method
      */
+    @OptIn(InternalSerializationApi::class)
     @GET("photos")
     suspend fun getPhotos(): List<MarsPhoto>
 }
